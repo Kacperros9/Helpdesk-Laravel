@@ -1,0 +1,303 @@
+/* ====================================================
+   NAVBAR
+   ==================================================== */
+
+.navbar,
+.navbar * {
+    box-sizing: border-box;
+}
+
+/* Pasek navbara + pasek zakładek pod nim trzymają się razem jako jedna
+   sticky jednostka - chowają się/wracają wspólnie (public/js/navbar.js) */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.site-header.navbar-hidden {
+    transform: translateY(-100%);
+}
+
+.navbar {
+    width: 100%;
+    background-color: #00407f;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Logo / nazwa marki --- */
+.navbar .brand {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.navbar .brand:hover {
+    background-color: transparent;
+    color: #17a2b8;
+}
+
+.nav-links {
+    display: contents;
+}
+
+/* --- Pasek zakładek (środek navbara) --- */
+.tab-bar {
+    flex: 0 0 auto;
+    background-color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 8px 22px;
+}
+
+.navbar .tab-bar a {
+    color: #00407f;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 6px 4px;
+    border-radius: 4px;
+    transition: color 0.2s ease;
+}
+
+.navbar .tab-bar a:hover {
+    background-color: transparent;
+    color: #17a2b8;
+}
+
+.navbar-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.navbar a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: rgba(23, 162, 184, 0.25);
+    color: #fff;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    margin-right: 4px;
+}
+
+/* Zaloguj i Rejestracja */
+.navbar a.nav-login-btn,
+.navbar a.nav-register-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    padding: 7.5px 16px;
+}
+
+.navbar a.nav-login-btn:hover,
+.navbar a.nav-register-btn:hover {
+    border-color: #17a2b8;
+    background-color: rgba(23, 162, 184, 0.25);
+    color: #fff;
+}
+
+/* Wyloguj */
+.nav-logout-btn {
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 7.5px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+    border-color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.25);
+    color: #fff;
+}
+
+/* --- Przycisk "Przejdź do panelu" --- */
+.nav-right {
+    position: relative;
+}
+
+.navbar a.nav-panel-btn {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #17a2b8;
+    color: #fff;
+    padding: 7px 16px 9px;
+    border-radius: 0 0 10px 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.navbar a.nav-panel-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.navbar a.nav-panel-btn:hover {
+    background-color: #138496;
+    color: #fff;
+}
+
+.navbar a.nav-panel-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* --- menu mobilne --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    gap: 5px;
+    padding: 4px;
+}
+
+.menu-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .tab-bar {
+        width: 100%;
+        gap: 0;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .navbar .tab-bar a {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 6px 12px;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: rgba(0, 64, 127, 0.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 16px 20px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        gap: 14px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .navbar-right {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .navbar a {
+        width: 100%;
+        text-align: left;
+    }
+
+    .nav-right {
+        margin-left: 0;
+        margin-top: 12px;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 16px;
+    }
+
+    .nav-logout-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar a.nav-login-btn,
+    .navbar a.nav-register-btn {
+        width: 160px;
+        text-align: center;
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+    }
+
+    .navbar a.nav-login-btn:hover,
+    .navbar a.nav-register-btn:hover {
+        background-color: rgba(23, 162, 184, 0.25);
+        border-color: #17a2b8;
+        color: #fff;
+    }
+
+    .navbar a.nav-panel-btn {
+        position: static;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        border-radius: 6px;
+        padding: 8px 16px;
+        box-shadow: none;
+    }
+}

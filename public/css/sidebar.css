@@ -1,0 +1,192 @@
+/* ====================================================
+   PANEL ZALOGOWANEGO - wspólny sidebar dla Klienta,
+   Pracownika i Admina
+   ==================================================== */
+
+/* --- Układ: sidebar + treść obok siebie --- */
+main.app-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-shell {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+}
+
+.app-sidebar {
+    flex: 0 0 240px;
+    width: 240px;
+    background-color: #fff;
+    border-right: 1px solid #e7eaf0;
+    padding: 28px 16px;
+}
+
+/* Przycisk "Menu" - widoczny tylko na mobilce (patrz media query niżej),
+   na desktopie sidebar jest zawsze rozwinięty i ten przycisk się nie liczy */
+.app-sidebar-toggle {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: #0056b3;
+}
+
+.app-sidebar-toggle svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.app-sidebar-label {
+    padding: 0 14px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #9aa5b1;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* --- Linki nawigacji w sidebarze --- */
+.app-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.app-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #52606d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-sidebar-nav a svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #9aa5b1;
+    transition: color 0.2s ease;
+}
+
+.app-sidebar-nav a:hover {
+    background-color: rgba(0, 86, 179, 0.06);
+    color: #0056b3;
+}
+
+.app-sidebar-nav a:hover svg {
+    color: #0056b3;
+}
+
+.app-sidebar-nav a.active {
+    background-color: rgba(23, 162, 184, 0.12);
+    color: #0056b3;
+}
+
+.app-sidebar-nav a.active svg {
+    color: #17a2b8;
+}
+
+/* --- Akcja na dole sidebara (np. "Dodaj pracownika" dla admina) --- */
+.app-sidebar-action {
+    margin-top: 20px;
+    padding: 18px 14px 0;
+    border-top: 1px solid #eef0f4;
+}
+
+.app-sidebar-action a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #17a2b8;
+    color: #fff;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.app-sidebar-action a svg {
+    width: 16px;
+    height: 16px;
+}
+
+.app-sidebar-action a:hover {
+    background-color: #138496;
+}
+
+.app-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* --- RWD: na mobilce sidebar zwija się w rozwijane menu --- */
+@media (max-width: 768px) {
+    .app-shell {
+        flex-direction: column;
+    }
+
+    .app-sidebar {
+        flex: 0 0 auto;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e7eaf0;
+        padding: 0;
+    }
+
+    .app-sidebar-toggle {
+        display: flex;
+        padding: 14px 18px;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .app-sidebar.open .app-sidebar-toggle svg {
+        transform: rotate(180deg);
+    }
+
+    .app-sidebar-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+    }
+
+    .app-sidebar.open .app-sidebar-body {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .app-sidebar-label {
+        display: none;
+    }
+
+    .app-sidebar-nav {
+        padding: 4px 12px 12px;
+    }
+
+    .app-sidebar-action {
+        margin-top: 0;
+        padding: 12px 12px 16px;
+        border-top: none;
+    }
+
+    .app-content {
+        padding: 20px;
+    }
+}
